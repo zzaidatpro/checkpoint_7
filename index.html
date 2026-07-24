@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Analyseur de Texte</title>
+    <!-- Chargement de PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+</head>
+<body>
+
+    <h2>Analyseur de phrase (Python dans le navigateur)</h2>
+    <input type="text" id="phrase" placeholder="Entrez une phrase se terminant par un point.">
+    <button py-click="analyser">Analyser</button>
+
+    <div id="resultats" style="margin-top: 15px;"></div>
+
+    <script type="py">
+from pyscript import document
+
+def analyser(event):
+    phrase = document.getElementById("phrase").value
+    
+    nb_caracteres = 0
+    nb_mots = 0
+    nb_voyelles = 0
+    voyelles = "aeiouyAEIOUY"
+
+    for ch in phrase:
+        nb_caracteres += 1
+        if ch in voyelles:
+            nb_voyelles += 1
+        if ch == " ":
+            nb_mots += 1
+        if ch == ".":
+            break
+
+    if nb_caracteres > 1:
+        nb_mots += 1
+
+    res = document.getElementById("resultats")
+    res.innerHTML = f"""
+        <p><strong>Nombre de caractères :</strong> {nb_caracteres}</p>
+        <p><strong>Nombre de mots :</strong> {nb_mots}</p>
+        <p><strong>Nombre de voyelles :</strong> {nb_voyelles}</p>
+    """
+    </script>
+
+</body>
+</html>
